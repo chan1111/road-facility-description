@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intersection-describer"
+version = "0.1.0"
+description = "路口街景描述系統：以 Google 街景與 Gemini 產出台灣路口現況描述"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=1.0",
+    "httpx>=0.27",
+    "pydantic>=2.6",
+    "tenacity>=8.2",
+    "truststore>=0.9",
+]
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.2",
+]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "respx>=0.21",
+    "mcp>=2.0",
+]
+
+[project.scripts]
+intersection-describer = "intersection_describer.cli:main"
+intersection-opendata = "intersection_describer.opendata.__main__:main"
+mcp-tw-road-geo = "intersection_describer.mcp.geo:main"
+mcp-tw-streetview = "intersection_describer.mcp.streetview:main"
+mcp-tw-traffic-opendata = "intersection_describer.mcp.opendata:main"
+mcp-intersection-describer = "intersection_describer.mcp.describer:main"
+
+[tool.setuptools.packages.find]
+include = ["intersection_describer*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

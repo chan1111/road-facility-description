@@ -1,0 +1,45 @@
+{
+  "mcpServers": {
+    "tw-road-geo": {
+      "command": "python",
+      "args": ["-m", "intersection_describer.mcp.geo"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "INTERSECTION_DESCRIBER_DATA_DIR": "${workspaceFolder}/data",
+        "GOOGLE_MAPS_API_KEY": "${env:GOOGLE_MAPS_API_KEY}"
+      }
+    },
+    "tw-streetview": {
+      "command": "python",
+      "args": ["-m", "intersection_describer.mcp.streetview"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "INTERSECTION_DESCRIBER_DATA_DIR": "${workspaceFolder}/data",
+        "GOOGLE_MAPS_API_KEY": "${env:GOOGLE_MAPS_API_KEY}"
+      }
+    },
+    "tw-traffic-opendata": {
+      "command": "python",
+      "args": ["-m", "intersection_describer.mcp.opendata"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "INTERSECTION_DESCRIBER_DATA_DIR": "${workspaceFolder}/data",
+        "TDX_CLIENT_ID": "${env:TDX_CLIENT_ID}",
+        "TDX_CLIENT_SECRET": "${env:TDX_CLIENT_SECRET}"
+      }
+    },
+    "intersection-describer": {
+      "command": "python",
+      "args": ["-m", "intersection_describer.mcp.describer"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "INTERSECTION_DESCRIBER_DATA_DIR": "${workspaceFolder}/data",
+        "GEMINI_API_KEY": "${env:GEMINI_API_KEY}",
+        "GEMINI_MODEL": "${env:GEMINI_MODEL}",
+        "GOOGLE_MAPS_API_KEY": "${env:GOOGLE_MAPS_API_KEY}",
+        "TDX_CLIENT_ID": "${env:TDX_CLIENT_ID}",
+        "TDX_CLIENT_SECRET": "${env:TDX_CLIENT_SECRET}"
+      }
+    }
+  }
+}
